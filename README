@@ -1,0 +1,68 @@
+### Login / Endpoint Protegidos
+POST /auth/login
+
+Body:
+{
+  "username": "admin",
+  "password": "1234"
+}
+
+Returns JWT token.
+
+### Authenticated request
+Authorization: Bearer <token>
+
+### 1- Levantar servidor
+npm run dev
+
+
+### 2- Login y Obtener token
+curl -X POST http://localhost:3000/auth/login ^
+ -H "Content-Type: application/json" ^
+ -d "{\"username\":\"admin\",\"password\":\"1234\"}"
+
+ ##Respuesta:
+ {
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+
+### 3- Probar api/usuario  con Token
+curl http://localhost:3000/api/usuario ^
+ -H "Authorization: Bearer TU_TOKEN_OBTENIDO_PASO2"
+
+ ##Respuesta:
+
+ {
+  "message": "Endpoint USER",
+  "user": {
+    "name": "francisco albarracin",
+    "email": "falbarracin@gmail.com",
+    "role": "admin"
+  }
+}
+
+
+### 4- Probar api/admin  con Token
+
+curl http://localhost:3000/api/admin ^
+ -H "Authorization: Bearer TU_TOKEN_OBTENIDO_PASO2"
+
+
+ ##Respuesta:
+
+ {
+  "message": "Endpoint USER",
+  "user": {
+    "name": "francisco albarracin",
+    "email": "falbarracin@gmail.com",
+    "role": "admin"
+  }
+}
+
+ ##Respuesta:
+
+{
+  "message": "Endpoint ADMIN"
+}
+
+ ##nota: Ambos endpoint estan protegidos, en caso que se hagan llamado sin enviar token o enviando un token invalido los endpoint fallarám con los erroes Unauthorized y Invalid Token respectivamente.
